@@ -89,6 +89,39 @@
 </div> 
      
     </section>
+<!--seccion para seleccionar los productos-->
+<div class="category-bar" role="tablist" aria-label="Categorías de productos">
+        <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
+          <i class="fa-solid fa-cookie"></i aria-hidden="true"></i> Todos
+        </button>
+        <button class="category-pill" type="button" data-category="galletas" role="tab" aria-selected="false">
+          <i class="fa-solid fa-cookie" aria-hidden="true"></i> Peluches
+        </button>
+        <button class="category-pill" type="button" data-category="galletas-premium" role="tab" aria-selected="false">
+          <i class="fa-solid fa-cookie" aria-hidden="true"></i> Peluches de temporada
+        </button>
+        <button class="category-pill" type="button" data-category="extras" role="tab" aria-selected="false">
+         <i class="fa-solid fa-cookie" aria-hidden="true"></i> Novedades 
+        </button>
+      </div>
+
+
+<!--Seccion para el carrito de compras-->
+
+<!---Seccion para las promociones, ofertas o noticias -->
+<section id="contacto" class="newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h2>¡PROMOCIONES DEL MES!</h2>
+          <p>Observa nuestras nuevos productos y promociones</p>
+        </div>
+        <form id="subscribeForm" class="subscribe-form" novalidate>
+          <input id="email" type="email" placeholder="Tu correo electrónico" required />
+          <button class="btn-promo" type="submit">Promociones</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+      </div>
+    </section>
 
  </main>
 <!-- Sección del footer -->
