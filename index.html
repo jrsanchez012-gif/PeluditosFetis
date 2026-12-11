@@ -33,8 +33,18 @@
       <a class="main-nav__link" href="#galeria">Productos</a>
       <a class="main-nav__link" href="#contacto">Contacto</a>
     </nav>
-
-
+  <!-- Boton para el carro de compras -->
+    <div class="carro-box">
+      <a class="cart-trigger" aria-label="carro-fav">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="cart-trigger__count" id="cart-count">0</span>
+                 <!-- boton para los favoritos -->
+    <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        </button>
+       </a>
+</div>
+ 
     <!-- Botón del menú para pantallas pequeñas -->
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
       <span class="menu-toggle__line"></span>
@@ -104,25 +114,7 @@
          <i class="fa-solid fa-cookie" aria-hidden="true"></i> Novedades 
         </button>
       </div>
-
-
-<!--Seccion para el carrito de compras-->
-
-<!---Seccion para las promociones, ofertas o noticias -->
-<section id="contacto" class="newsletter">
-      <div class="container newsletter-inner">
-        <div>
-          <h2>¡PROMOCIONES DEL MES!</h2>
-          <p>Observa nuestras nuevos productos y promociones</p>
-        </div>
-        <form id="subscribeForm" class="subscribe-form" novalidate>
-          <input id="email" type="email" placeholder="Tu correo electrónico" required />
-          <button class="btn-promo" type="submit">Promociones</button>
-        </form>
-        <div id="formMessage" class="form-message"></div>
-      </div>
-    </section>
-
+      
  </main>
 <!-- Sección del footer -->
 <footer class="footer-PeluditosFetis" id="contacto">
