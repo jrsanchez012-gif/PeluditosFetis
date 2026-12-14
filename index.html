@@ -5,152 +5,203 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
-<!--Meta Datos-->
+  <!-- Meta Datos -->
   <meta charset="UTF-8">
-  <meta name="description" content="Este desarrollo web contiene un carro de compras para peluches">
+  <meta name="description" content="Tienda en línea oficial de peluches virales, de películas y videojuegos - Peluditos Fetis">
   <meta name="author" content="Josué Sánchez">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!--Titulo de la página-->
-<title>Peluditos Fetis</title>
-<!--Enlaces para las apis y tipografias-->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,545;1,545&display=swap" rel="stylesheet">
-<!--Enlace a la hoja de estilo / CSS-->
-<link rel="stylesheet" href="CSS/style.css">
+  <!-- Título de la página -->
+  <title>Peluditos Fetis | Memes que se abrazan</title>
+
+  <!-- Enlaces para iconos y tipografías -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Enlace a la hoja de estilo -->
+  <link rel="stylesheet" href="CSS/style.css">
 </head>
-<!--=====================INICIO DE BODY=============================-->
 <body>
- <!-- Encabezado / navegación principal -->
+  <!-- Encabezado / navegación principal -->
   <header class="site-header" id="Fetis">
     <a class="site-logo" href="#Fetis" aria-label="Ir al inicio">Peluditos<span>Fetis</span></a>
-
 
     <nav class="main-nav" aria-label="Navegación principal">
       <a class="main-nav__link" href="#Fetis">Inicio</a>
       <a class="main-nav__link" href="#galeria">Productos</a>
       <a class="main-nav__link" href="#contacto">Contacto</a>
     </nav>
-  <!-- Boton para el carro de compras -->
+
+    <!-- Botones de carrito y favoritos -->
     <div class="carro-box">
-      <a class="cart-trigger" aria-label="carro-fav">
-          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-          <span class="cart-trigger__count" id="cart-count">0</span>
-                 <!-- boton para los favoritos -->
-    <button class="favoritos" id="favoritos" type="button" aria-label="lista de favoritos">
-          <i class="fa-solid fa-heart" aria-hidden="true"></i>
-        </button>
-       </a>
-</div>
- 
-    <!-- Botón del menú para pantallas pequeñas -->
+      <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Abrir carrito de compras">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        <span class="cart-trigger__count" id="cart-count">0</span>
+      </button>
+
+      <button class="favoritos" id="favoritos" type="button" aria-label="Lista de favoritos">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Botón del menú hamburguesa móvil -->
     <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
       <span class="menu-toggle__line"></span>
       <span class="menu-toggle__line"></span>
     </button>
   </header>
 
-
-  <!-- Menú desplegable móvil. En escritorio se utiliza la navegación superior. -->
+  <!-- Menú desplegable móvil -->
   <nav class="mobile-nav" id="menu-principal" aria-label="Menú móvil" hidden>
     <a href="#Fetis">Inicio</a>
     <a href="#galeria">Peluditos</a>
     <a href="#contacto">Contacto</a>
   </nav>
 
-
-
   <!-- Sección principal -->
-  <!--El hero va a hacer un carrusel de imágenes-->
- <main id="Inicio-hero"> 
-<section id="lanzamientos" class="carousel-section container">
-      <h2>Memes que se abrazan</h2>
-
-
-
+  <main id="Inicio-hero">
+    <!-- Carrusel Hero estilo Vitrina Premium -->
+    <section id="lanzamientos" class="carousel-section container">
+      <div class="hero-header">
+        <span class="hero-kicker">✨ TIENDA OFICIAL DE COLECCIÓN</span>
+        <h2>Memes que se abrazan</h2>
+      </div>
 
       <div class="carousel" id="carousel">
-  <div class="carousel-track" id="carouselTrack">
-    <!-- Imagen 1 carrusel -->
-    <div class="carousel-slide">
-      <img src="IMG/Cappuchina.jpg" alt="Peluches Brainroot">
-      <p class="carousel-caption">El regalo perfecto para tu persona favorita</p>
-    </div>
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Slide 1: Brainrot -->
+          <div class="carousel-slide">
+            <div class="carousel-visual">
+              <span class="visual-glow"></span>
+              <img src="IMG/Cappuchina.jpg" alt="Peluches Brainrot">
+            </div>
+            <div class="carousel-info">
+              <span class="slide-tag">🔥 VIRAL EN TIKTOK</span>
+              <h3 class="carousel-caption">El regalo perfecto para tu persona favorita</h3>
+              <p class="carousel-subtext">Conoce la colección oficial de Italian Brainrot con acabados ultrasuaves.</p>
+              <a href="#galeria" class="carousel-cta">Explorar Brainrot <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
 
-    <!-- Imagen 2 carrusel -->
-    <div class="carousel-slide">
-      <img src="IMG/perry.png" alt="Peluches Peliculas y Series">
-      <p class="carousel-caption">Disfruta de convivir con tus personajes favoritos</p>
-    </div>
+          <!-- Slide 2: Películas -->
+          <div class="carousel-slide">
+            <div class="carousel-visual">
+              <span class="visual-glow"></span>
+              <img src="IMG/perry.png" alt="Peluches Películas y Series">
+            </div>
+            <div class="carousel-info">
+              <span class="slide-tag">🎬 CLÁSICOS ANIMADOS</span>
+              <h3 class="carousel-caption">Disfruta de convivir con tus personajes favoritos</h3>
+              <p class="carousel-subtext">Desde Disney Pixar hasta tus series animadas de la infancia en versión abrazable.</p>
+              <a href="#galeria" class="carousel-cta">Ver Películas <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
 
-    <!-- Imagen 3 carrusel -->
-    <div class="carousel-slide">
-      <img src="IMG/snorlax.png" alt="Peluches Video Juegos">
-      <p class="carousel-caption">De los juegos a tu vida</p>
-    </div>
-  </div> 
+          <!-- Slide 3: Videojuegos -->
+          <div class="carousel-slide">
+            <div class="carousel-visual">
+              <span class="visual-glow"></span>
+              <img src="IMG/snorlax.png" alt="Peluches Videojuegos">
+            </div>
+            <div class="carousel-info">
+              <span class="slide-tag">🎮 EDICIÓN GAMER</span>
+              <h3 class="carousel-caption">De los videojuegos directo a tu cuarto</h3>
+              <p class="carousel-subtext">Snorlax, Hollow Knight, FNAF y Roblox listos para acompañarte en tus partidas.</p>
+              <a href="#galeria" class="carousel-cta">Ver Videojuegos <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
 
-  <button class="carousel-btn prev" id="carouselPrev" aria-label="Anterior">&#10094;</button>
-  <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente">&#10095;</button>
+        <button class="carousel-btn prev" id="carouselPrev" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente">&#10095;</button>
 
-  <div class="carousel-dots" id="carouselDots"></div>
-</div> 
-     
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
     </section>
-<!--seccion para seleccionar los productos-->
-<div class="category-bar" role="tablist" aria-label="Categorías de productos">
+
+    <!-- Sección de catálogo y filtro por categorías -->
+    <section id="galeria" class="catalog-section">
+      <div class="category-bar" role="tablist" aria-label="Categorías de productos">
         <button class="category-pill is-active" type="button" data-category="todos" role="tab" aria-selected="true">
-          <i class="fa-solid fa-cookie"></i aria-hidden="true"></i> Todos
+          <i class="fa-solid fa-paw" aria-hidden="true"></i> Todos
         </button>
-        <button class="category-pill" type="button" data-category="galletas" role="tab" aria-selected="false">
-          <i class="fa-solid fa-cookie" aria-hidden="true"></i> Peluches
+        <button class="category-pill" type="button" data-category="Peluches Brainrot" role="tab" aria-selected="false">
+          <i class="fa-solid fa-fire" aria-hidden="true"></i> Peluches Brainrot
         </button>
-        <button class="category-pill" type="button" data-category="galletas-premium" role="tab" aria-selected="false">
-          <i class="fa-solid fa-cookie" aria-hidden="true"></i> Peluches de temporada
+        <button class="category-pill" type="button" data-category="PeluchesP" role="tab" aria-selected="false">
+          <i class="fa-solid fa-film" aria-hidden="true"></i> Peluches de Películas
         </button>
-        <button class="category-pill" type="button" data-category="extras" role="tab" aria-selected="false">
-         <i class="fa-solid fa-cookie" aria-hidden="true"></i> Novedades 
+        <button class="category-pill" type="button" data-category="PeluchesJ" role="tab" aria-selected="false">
+          <i class="fa-solid fa-gamepad" aria-hidden="true"></i> Peluches de Videojuegos
         </button>
       </div>
-      
- </main>
-<!-- Sección del footer -->
-<footer class="footer-PeluditosFetis" id="contacto">
-<!-- Logo para el footer -->
-<div class="container footer-grid">
-    <!-- Logo -->
-    <div class="footer-logo">
-      <img src="IMG/Logo.png" alt="LogoPeluditosFetis" width="50" height="50"/>
+
+      <!-- Cuadrícula donde JS renderiza los 18 peluches -->
+      <div class="products-grid" id="peluditos-grid"></div>
+    </section>
+  </main>
+
+  <!-- Fondo oscuro y panel lateral del carrito -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="cart-drawer__header">
+      <h3>Tu Carrito Peludito</h3>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar carrito">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
     </div>
-   <!-- Enlaces -->
-    <div class="footer-links">
-      <div class="footer-col">
-        <h4>NUESTRA TRAYECTORIA</h4>
-        <ul>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="https://maps.app.goo.gl/G31FLQYpDSakUCns6" target="_blank" rel="noopener noreferrer">Tienda fisica</a></li>
-        </ul>
+
+    <div class="cart-drawer__items" id="cart-items">
+      <p class="cart-empty">Tu carrito está vacío. Agrega tus peluches favoritos del catálogo.</p>
+    </div>
+
+    <div class="cart-drawer__footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <strong id="cart-total">$0 MXN</strong>
+      </div>
+      <div class="cart-actions">
+        <button class="btn-cart-clear" id="cart-clear" type="button">Vaciar</button>
+        <button class="btn-cart-checkout" id="cart-checkout" type="button">Finalizar compra</button>
       </div>
     </div>
-  </div>
-<!-- Redes sociales -->
-  <div class="footer-social">
-    <div class="container social-icons">
-      <a href="https://www.facebook.com/share/1CXijPy3zF/?mibextid=wwXIfr" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="https://www.instagram.com/fetisssz?bqrl=bDI3bjcybmw2bzc0&utm_source=qr" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-      <a href="https://youtube.com/@azi7093?si=z8hJm1gzjx8VTk2E" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+  </aside>
+
+  <!-- Sección del footer -->
+  <footer class="footer-PeluditosFetis" id="contacto">
+    <div class="container footer-grid">
+      <div class="footer-logo">
+        <img src="IMG/Logo.png" alt="Logo Peluditos Fetis" width="145" height="145">
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>NUESTRA TRAYECTORIA</h4>
+          <ul>
+            <li><a href="#Fetis">Nosotros</a></li>
+            <li><a href="https://maps.app.goo.gl/G31FLQYpDSakUCns6" target="_blank" rel="noopener noreferrer">Tienda física</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</footer>
-<!--Copy right --> 
-<div class="footer-bottom">
-      <div class="container">&copy; <span id="anio"></span> Fundación Peluditos Fetis</div>
+
+    <!-- Redes sociales -->
+    <div class="footer-social">
+      <div class="container social-icons">
+        <a href="https://www.facebook.com/share/1CXijPy3zF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/fetisssz?bqrl=bDI3bjcybmw2bzc0&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://youtube.com/@azi7093?si=z8hJm1gzjx8VTk2E" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
     </div>
-<!-- Enlace externo del js para iconos -->
- <script src="https://kit.fontawesome.com/a2b5e6b6a7.js" crossorigin="anonymous"></script>
-<!-- Enlace externo del js de mi carrito -->
-<script src="JS/script.js"></script>
+  </footer>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    <div class="container">&copy; <span id="anio">2026</span> Fundación Peluditos Fetis</div>
+  </div>
+
+  <!-- Enlace externo del JS -->
+  <script src="JS/script.js"></script>
 </body>
 </html>

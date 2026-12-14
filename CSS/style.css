@@ -4,313 +4,318 @@
 
 /*========Nombre: Josué Sánchez Sosa=========*/
 
-/*Reset del estilo y html*/
-
-*{
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
 
-/*Colores del estilo para mi desarrollo*/
-
-:root{
-    --backgroundMorado:#8B4DFF; 
-    --detallesAmarillo: #D9C2FF;
-    --botonesdecompraRosa:#FF79B8;
-    --fondoytarjetasdelproductoBlanco:#FFF8F0;
-    --textoNegro: #292337; 
+:root {
+  --morado-marca: #7E3AF2;
+  --morado-oscuro: #5E21C6;
+  --morado-banner: #EDE2FF;
+  --lavanda-borde: #D6BFFF;
+  --rosa-pildora: #FF5CA8;
+  --rosa-hover: #E63E8D;
+  --verde-neon: #C8FF3D;
+  --crema-tarjeta: #FFFDF9;
+  --crema-fondo: #FFF8F0;
+  --blanco: #FFFFFF;
+  --texto-oscuro: #241D35;
+  --texto-suave: #5C5470;
 }
 
-/*Configuracion Body y barra de navegación*/
 body {
   min-width: 320px;
-  background: var(--fondoytarjetasdelproductoBlanco);
-  color: var(--textoNegro);
+  background-color: var(--crema-fondo);
+  color: var(--texto-oscuro);
   font-family: "Nunito", sans-serif;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-
-/* Los enlaces heredan el color y no muestran subrayado por defecto. */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-
 button {
   font: inherit;
-  color:var(--backgroundMorado);
+  cursor: pointer;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1240px, 92%);
+  margin: 0 auto;
+}
+
+/* ========================================== */
+/* 1. BARRA DE NAVEGACIÓN SUPERIOR            */
+/* ========================================== */
 .site-header {
   width: 100%;
-  min-height: 84px;
-  padding: 0 20px;
+  min-height: 82px;
+  padding: 0 clamp(20px, 4vw, 56px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: relative;
-  z-index: 20;
-  background: var(--fondoytarjetasdelproductoBlanco);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 248, 240, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--lavanda-borde);
 }
 
-
-/* Logo tipográfico editable desde el HTML. */
 .site-logo {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: 3px;
   font-family: "Fredoka", sans-serif;
-  color: var(--backgroundMorado);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--morado-marca);
+  text-shadow: 2px 2px 0px var(--lavanda-borde);
+  transition: transform 200ms ease;
 }
 
+.site-logo:hover {
+  transform: scale(1.03);
+}
 
 .site-logo span {
-  font-weight: 600;
+  color: var(--rosa-pildora);
+  margin-left: 2px;
 }
-
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(22px, 3vw, 48px);
+  gap: clamp(24px, 3.5vw, 48px);
 }
-
 
 .main-nav__link {
-  color: var(--textoNegro);
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 2px;
+  color: var(--texto-oscuro);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  transition: color 250ms ease;
-  font-family: "Nunito", sans-serif;
+  position: relative;
+  padding: 6px 0;
+  transition: color 200ms ease;
 }
 
+.main-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--rosa-pildora);
+  transition: width 250ms ease;
+}
 
 .main-nav__link:hover,
 .main-nav__link:focus-visible {
-  color: var(--backgroundMorado);
+  color: var(--morado-marca);
 }
-/* Carro de compras y favoritos */
+
+.main-nav__link:hover::after {
+  width: 100%;
+}
+
+.carro-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .cart-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1rem;
+  gap: 0.6rem;
+  padding: 0.55rem 1.1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 248, 225, 0.35);
-  background: var(--amarillo);
-  color: var(--azul);
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: transform 200ms ease, background-color 200ms ease;
-}
-.favoritos {
- color: var(--backgroundMorado)
+  border: none;
+  background: var(--morado-marca);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 14px rgba(126, 58, 242, 0.28);
+  transition: transform 200ms ease, background 200ms ease;
 }
 
 .cart-trigger:hover {
-  transform: translateY(-1px);
-  background: #ffca47;
-  color: var(--backgroundMorado);
+  background: var(--morado-oscuro);
+  transform: translateY(-2px);
 }
-
 
 .cart-trigger__count {
-  min-width: 22px;
-  height: 22px;
+  min-width: 24px;
+  height: 24px;
   padding: 0 6px;
   border-radius: 999px;
-  background: white;
-  color: var(--cream);
-  font-size: 0.75rem;
+  background: var(--verde-neon);
+  color: var(--texto-oscuro);
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.82rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
-.cart-container {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.cart-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-}
+
 .favoritos {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: none;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--lavanda-borde);
   border-radius: 50%;
-  background: transparent;
-  color: var(--backgroundMorado);
-  cursor: pointer;
+  background: var(--blanco);
+  color: var(--rosa-pildora);
+  transition: all 200ms ease;
 }
-.favoritos i {
-  line-height: 1;
+
+.favoritos:hover {
+  background: var(--rosa-pildora);
+  border-color: var(--rosa-pildora);
+  color: var(--blanco);
+  transform: scale(1.06);
 }
-/* Botón hamburguesa: se muestra solo en móvil. */
+
 .menu-toggle {
   width: 42px;
   height: 42px;
-  border: 1px solid var(--textoNegro);
+  border: 2px solid var(--morado-marca);
   border-radius: 50%;
-  background: transparent;
+  background: var(--blanco);
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  cursor: pointer;
 }
 
-
 .menu-toggle__line {
-  width: 16px;
-  height: 1px;
-  background: var(--textoNegro);
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--morado-marca);
   transition: transform 200ms ease;
 }
 
-
-.menu-toggle.is-open .menu-toggle__line:first-child {
-  transform: translateY(3px) rotate(45deg);
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:first-child {
+  transform: translateY(3.5px) rotate(45deg);
 }
 
-
-.menu-toggle.is-open .menu-toggle__line:last-child {
-  transform: translateY(-3px) rotate(-45deg);
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
 }
-
 
 .mobile-nav {
-  position: absolute;
-  top: 84px;
-  right: var(--page-gutter);
-  z-index: 30;
-  min-width: 180px;
-  padding: 18px;
-  background: var(--fondoytarjetasdelproductoBlanco);
-  border: 1px solid var(--detallesAmarillo);
+  position: fixed;
+  top: 82px;
+  right: 20px;
+  z-index: 45;
+  min-width: 200px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--blanco);
+  border: 2px solid var(--lavanda-borde);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
-
 
 .mobile-nav[hidden] {
   display: none;
 }
 
-
 .mobile-nav a {
-  color: var(--textoNegro);
-  font-size: 11px;
+  color: var(--texto-oscuro);
+  font-size: 13px;
+  font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 12px;
+  transition: background 200ms ease, color 200ms ease;
 }
 
-/* Sección del carrusel para la imágenes. */
+.mobile-nav a:hover {
+  background: var(--morado-banner);
+  color: var(--morado-marca);
+}
+
+/* ========================================== */
+/* 2. CARRUSEL HERO ESTILO VITRINA PREMIUM    */
+/* ========================================== */
 .carousel-section {
-  padding: 3rem 0;
+  padding: 2rem 0 3.25rem;
   text-align: center;
 }
+
+.hero-header {
+  margin-bottom: 1.5rem;
+}
+
+.hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: var(--morado-banner);
+  color: var(--morado-marca);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.5rem;
+}
+
 .carousel-section h2 {
-  font-size: 30px;
-  text-align: center;
-  color: var(--backgroundMorado);
-  text-shadow: -2px 2px var(--detallesAmarillo);
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(32px, 4.5vw, 46px);
+  color: var(--morado-marca);
+  text-shadow: 3px 3px 0px var(--lavanda-borde);
+  line-height: 1.1;
+}
+
+.carousel {
+  max-width: 1060px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 3px solid var(--lavanda-borde);
+  background: linear-gradient(125deg, #6E2CF2 0%, #985EFF 52%, #FF75B8 100%);
+  box-shadow: 0 20px 45px rgba(110, 44, 242, 0.28);
+}
+
+.carousel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 2px, transparent 2px);
+  background-size: 28px 28px;
+  pointer-events: none;
 }
 
 .carousel-track {
   display: flex;
-  transition: transform 0.5s ease-in-out;
-}
-
-
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(224, 219, 219, 0.8);
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1rem;
-  color: #333;
-  transition: background 0.3s ease;
-}
-
-
-.carousel-btn:hover {
-  background: #ffffff;
-  color: #1e1f1d;
-}
-
-
-.carousel-btn.prev {
-  left: 12px;
-}
-
-
-.carousel-btn.next {
-  right: 12px;
-}
-
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 0.8rem;
-}
-
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ccc;
-  cursor: pointer;
-  border: none;
-  padding: 0;
-  transition: background 0.3s ease;
-}
-
-
-.carousel-dot.active {
-  background:rgba(23, 22, 22, 0.2);
-}
-.carousel {
-  max-width: 850px; 
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #fdf8f2 0%, #ede4ff 100%); 
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .carousel-slide {
@@ -318,36 +323,178 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
-  padding: 2.5rem 4.5rem;
-  box-sizing: border-box;
+  gap: 3.5rem;
+  padding: 3rem 5.5rem;
+  position: relative;
+}
+
+.carousel-visual {
+  position: relative;
+  width: 285px;
+  height: 285px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visual-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%);
+  z-index: 1;
+}
+
+@keyframes floatPlush {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
 }
 
 .carousel-slide img {
-  width: 280px;
-  height: 320px;
-  object-fit: contain; 
-  border-radius: 16px;
-  background-color: #ffffff;
-  padding: 10px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 2;
+  width: 255px;
+  height: 255px;
+  object-fit: contain;
+  border-radius: 26px;
+  background: var(--blanco);
+  padding: 12px;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 35px rgba(36, 29, 53, 0.25);
+  animation: floatPlush 4s ease-in-out infinite;
+}
+
+.carousel-info {
+  text-align: left;
+  max-width: 440px;
+  z-index: 2;
+}
+
+.slide-tag {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--verde-neon);
+  color: var(--texto-oscuro);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .carousel-caption {
-  position: static; 
-  background: transparent;
-  color: #2d2342;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.6rem;
-  text-align: left;
-  max-width: 350px;
-}
-/* También se muestra al navegar con teclado. */
-.media-card-video:focus-within .video-toggle {
-  display: inline-flex;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.18;
+  color: var(--blanco);
+  text-shadow: 0 3px 12px rgba(36, 29, 53, 0.22);
+  margin-bottom: 0.75rem;
 }
 
-/*Configuracion barra para seleccionar los productos*/
+.carousel-subtext {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 1.4rem;
+  line-height: 1.5;
+}
+
+.carousel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--morado-marca);
+  font-weight: 900;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 20px rgba(36, 29, 53, 0.22);
+  transition: transform 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.carousel-cta:hover {
+  background: var(--verde-neon);
+  color: var(--texto-oscuro);
+  transform: translateY(-3px);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  color: var(--blanco);
+  font-size: 1.1rem;
+  font-weight: 800;
+  z-index: 5;
+  transition: all 220ms ease;
+}
+
+.carousel-btn:hover {
+  background: var(--blanco);
+  color: var(--morado-marca);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-btn.prev { left: 18px; }
+.carousel-btn.next { right: 18px; }
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  padding-bottom: 1.35rem;
+  position: relative;
+  z-index: 5;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  transition: all 280ms ease;
+}
+
+.carousel-dot.active,
+.carousel-dot.is-active {
+  width: 30px;
+  background: var(--verde-neon);
+}
+
+/* ========================================== */
+/* 3. SECCIÓN CATÁLOGO (ESTILO EDITORIAL)     */
+/* ========================================== */
+#galeria.catalog-section {
+  width: 100%;
+  max-width: 100%;
+  padding: 3.5rem clamp(16px, 4vw, 64px) 5rem;
+  background: linear-gradient(180deg, #E8DAFF 0%, #DFCCFF 100%);
+  border-top: 3px solid var(--lavanda-borde);
+  border-bottom: 3px solid var(--lavanda-borde);
+}
+
+#galeria.catalog-section::before {
+  content: "CATÁLOGO DE PELUDITOS";
+  display: block;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: 1.5px;
+  color: var(--morado-marca);
+  text-shadow: 2px 2px 0px var(--blanco);
+  margin-bottom: 0.35rem;
+}
 
 .category-bar {
   display: flex;
@@ -355,169 +502,439 @@ button {
   justify-content: center;
   gap: 0.75rem;
   flex-wrap: wrap;
-  padding: 0.75rem;
-  margin-bottom: 2.5rem;
-  background: #ffffff;
-  border: 1px solid rgba(0, 55, 96, 0.12);
+  max-width: 920px;
+  margin: 1.5rem auto 3rem;
+  padding: 0.65rem 1rem;
+  background: var(--blanco);
   border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(0, 55, 96, 0.06);
+  box-shadow: 0 10px 25px rgba(94, 33, 198, 0.12);
 }
 
-
 .category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-oscuro);
+  font-size: 0.95rem;
+  font-weight: 800;
+  transition: all 220ms ease;
+}
+
+.category-pill:hover {
+  background: var(--morado-banner);
+  color: var(--morado-marca);
+}
+
+.category-pill.is-active {
+  background: var(--rosa-pildora);
+  color: var(--blanco);
+  box-shadow: 0 5px 15px rgba(255, 92, 168, 0.4);
+}
+
+.products-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.product-card {
+  background: var(--crema-tarjeta);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 28px rgba(36, 29, 53, 0.1);
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(94, 33, 198, 0.2);
+}
+
+/* Contenedor fotográfico de cuerpo completo sin recortes */
+.product-card__img-wrap {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  padding: 1rem;
+  background: var(--blanco);
+  border-bottom: 1.5px solid #EFE8FA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 14px;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-card__img {
+  transform: scale(1.06);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: var(--rosa-pildora);
+  color: var(--blanco);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  z-index: 2;
+}
+
+.product-card__body {
+  padding: 1.5rem 1.65rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--crema-tarjeta);
+}
+
+.product-card__title {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  color: var(--texto-oscuro);
+  margin-bottom: 0.55rem;
+}
+
+.product-card__desc {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.product-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid #EFE8FA;
+}
+
+.product-card__price {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--morado-marca);
+}
+
+.btn-add-cart {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   padding: 0.65rem 1.25rem;
   border: none;
   border-radius: 999px;
-  background: transparent;
-  color: var(--azul);
-  font-family: inherit;
+  background: var(--morado-marca);
+  color: var(--blanco);
   font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(126, 58, 242, 0.3);
+  transition: background 200ms ease, transform 200ms ease;
 }
 
-
-.category-pill:hover {
-  background: var(--cream);
+.btn-add-cart:hover {
+  background: var(--rosa-pildora);
+  transform: scale(1.04);
 }
 
-
-.category-pill.is-active {
-  background: var(--azul);
-  color: var(--cream);
+/* ========================================== */
+/* 4. CARRITO LATERAL                         */
+/* ========================================== */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 29, 53, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 90;
 }
 
-/*---------Promociones, ofertas, noticias,etc.---------*/
-
-.newsletter {
-  padding:2rem 0;
-  background:linear-gradient(90deg, var(--violet-light) 0%, var(--blue-light) 100%);
-  color:#ec78c7;
+.cart-backdrop[hidden] {
+  display: none;
 }
 
-
-.newsletter-inner {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:space-between;
-  align-items:center;
-  gap:1rem;
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100vw);
+  height: 100vh;
+  background: var(--crema-fondo);
+  box-shadow: -12px 0 35px rgba(36, 29, 53, 0.25);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-
-.subscribe-form {
-  display:flex;
-  gap:0.5rem;
+.cart-drawer.is-open {
+  transform: translateX(0);
 }
 
-
-.subscribe-form input {
-  padding:0.6rem 0.8rem;
-  border-radius:8px;
-  border:none;
-  outline:none;
+.cart-drawer__header {
+  padding: 1.35rem 1.5rem;
+  background: var(--morado-marca);
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-
-.form-message {
-  margin-top:0.6rem;
+.cart-drawer__header h3 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.35rem;
 }
 
-.btn-promo {
-  background:var(--rosa);
-  color:#3d14c5;
-border-radius:8px;
-border:none;
-display:inline-block;
-padding:0.75rem 1.5rem;
+.cart-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--blanco);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 200ms ease, transform 200ms ease;
 }
 
-.btn-promo:hover {
-  background:var(--orange-light);
-  color:#b10c96;
+.cart-close:hover {
+  background: var(--rosa-pildora);
+  transform: rotate(90deg);
 }
 
-/*Footer */
+.cart-drawer__items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--texto-suave);
+  font-weight: 700;
+  padding: 2.5rem 1rem;
+  background: var(--blanco);
+  border-radius: 20px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem;
+  background: var(--blanco);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item__thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--blanco);
+  border: 1.5px solid var(--morado-banner);
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.cart-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item__info h4 {
+  font-family: "Fredoka", sans-serif;
+  font-size: 0.98rem;
+  color: var(--texto-oscuro);
+}
+
+.cart-item__info p {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cart-item__controls span {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 8px;
+  background: var(--morado-banner);
+  color: var(--morado-marca);
+  font-weight: 900;
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.qty-btn:hover {
+  background: var(--morado-marca);
+  color: var(--blanco);
+}
+
+.cart-remove-btn {
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  border: none;
+  border-radius: 8px;
+  background: #FFE5F1;
+  color: var(--rosa-hover);
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.cart-remove-btn:hover {
+  background: var(--rosa-hover);
+  color: var(--blanco);
+}
+
+.cart-drawer__footer {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--blanco);
+  border-top: 2px solid var(--lavanda-borde);
+}
+
+.cart-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.cart-total-row strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.45rem;
+  color: var(--morado-marca);
+}
+
+.cart-actions {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.75rem;
+}
+
+.btn-cart-clear {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--lavanda-borde);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--texto-suave);
+  font-weight: 800;
+  transition: all 200ms ease;
+}
+
+.btn-cart-clear:hover {
+  border-color: var(--rosa-hover);
+  color: var(--rosa-hover);
+}
+
+.btn-cart-checkout {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--morado-marca);
+  color: var(--blanco);
+  font-weight: 800;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.btn-cart-checkout:hover {
+  background: var(--morado-oscuro);
+  transform: translateY(-2px);
+}
+
+/* ========================================== */
+/* 5. FOOTER                                  */
+/* ========================================== */
 .footer-PeluditosFetis {
-  background: var(--fondoytarjetasdelproductoBlanco);
-  color: var(--text-dark);
+  background: var(--blanco);
   padding: 2rem 0 1rem;
-  margin-top: 4rem;
-  font-family: "Indie Flower", 'cursive';
 }
-
 
 .footer-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: 3rem 0 2rem;
+  align-items: center;
+  padding: 2rem 0;
   gap: 2rem;
-  border-bottom: 1px solid rgba(122, 79, 217, 0.1);
+  border-bottom: 1.5px solid var(--morado-banner);
 }
-
 
 .footer-logo img {
-  width: 200px;
-  max-width: 180px;
-  filter: drop-shadow(0 0 3px rgba(122, 79, 217, 0.1));
+  width: 145px;
   height: auto;
-  display: block;
-  filter: drop-shadow(0 0 3px var(--backgroundMorado));
-  
+  filter: drop-shadow(0 4px 10px rgba(126, 58, 242, 0.2));
 }
-
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3rem;
-}
-
 
 .footer-col h4 {
-  font-size: 0.85rem;
-  letter-spacing: 1px;
-  font-weight: 700;
-  color: var(--violet);
-  margin-bottom: 0.7rem;
-  text-transform: uppercase;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+  color: var(--morado-marca);
+  margin-bottom: 0.75rem;
 }
-
 
 .footer-col ul {
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
-
 
 .footer-col li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.45rem;
 }
-
 
 .footer-col a {
-  color: var(--backgroundMorado);
-  text-decoration: none;
-  transition: color 0.2s;
+  font-weight: 700;
+  transition: color 200ms ease;
 }
-
 
 .footer-col a:hover {
-  color: var(--detallesAmarillo);
+  color: var(--rosa-pildora);
 }
-
 
 .footer-social {
-  padding: 1.5rem 0;
+  padding: 1.5rem 0 0.75rem;
 }
-
 
 .social-icons {
   display: flex;
@@ -525,57 +942,249 @@ padding:0.75rem 1.5rem;
   gap: 1.2rem;
 }
 
-
 .social-icons a {
-  color: var(--backgroundMorado);
-  background: var(--detallesAmarillo);
-  border: 1.5px solid var(--backgroundMorado);
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  color: var(--morado-marca);
+  background: var(--morado-banner);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.25s ease;
+  transition: all 250ms ease;
 }
-
 
 .social-icons a:hover {
-  border-color: var(--detallesAmarillo);
-  color: var(--detallesAmarillo);
-  background: rgba(255, 107, 60, 0.1);
-  transform: scale(1.05);
+  background: var(--morado-marca);
+  color: var(--blanco);
+  transform: translateY(-3px);
 }
-
 
 .footer-bottom {
-  border-top: 1px solid rgba(122, 79, 217, 0.1);
   text-align: center;
   padding: 1rem 0;
-  font-size: 0.85rem;
-  color: var(--backgroundMorado);
-  background: white;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--morado-marca);
+  background: var(--crema-fondo);
 }
 
+/* ========================================================== */
+/* 6. ADAPTACIÓN PROFESIONAL PARA TABLETS Y CELULARES         */
+/* ========================================================== */
+@media (max-width: 992px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
 
-/* Responsive */
+  .carousel-slide {
+    padding: 2.25rem 3.5rem;
+    gap: 2rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .site-header {
+    min-height: 70px;
+    padding: 0 16px;
+  }
+
+  .site-logo {
+    font-size: 21px;
+    letter-spacing: 0.5px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 38px;
+    height: 38px;
+  }
+
+  .carro-box {
+    gap: 8px;
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .cart-trigger {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .favoritos {
+    width: 36px;
+    height: 36px;
+    font-size: 0.95rem;
+  }
+
+  .mobile-nav {
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    min-width: unset;
+    padding: 18px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .mobile-nav a {
+    font-size: 14px;
+    padding: 12px;
+    background: var(--crema-fondo);
+  }
+
+  /* Carrusel adaptado a celular */
+  .carousel-section {
+    padding: 1.5rem 0 2.25rem;
+  }
+
+  .carousel-section h2 {
+    font-size: 28px;
+  }
+
+  .carousel {
+    border-radius: 24px;
+  }
+
+  .carousel-slide {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 2.25rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .carousel-visual {
+    width: 200px;
+    height: 200px;
+  }
+
+  .carousel-slide img {
+    width: 185px;
+    height: 185px;
+  }
+
+  .carousel-info {
+    text-align: center;
+  }
+
+  .carousel-caption {
+    font-size: 1.45rem;
+  }
+
+  .carousel-subtext {
+    font-size: 0.9rem;
+  }
+
+  .carousel-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+
+  /* Catálogo y barra deslizable con el dedo */
+  #galeria.catalog-section {
+    padding: 2.5rem 16px 3.5rem;
+  }
+
+  #galeria.catalog-section::before {
+    font-size: 25px;
+  }
+
+  .category-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding: 0.55rem;
+    margin: 1.25rem auto 2rem;
+    border-radius: 999px;
+  }
+
+  .category-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-pill {
+    flex-shrink: 0;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .product-card__img-wrap {
+    height: 290px;
+  }
+
+  .product-card__body {
+    padding: 1.25rem;
+  }
+
+  .product-card__title {
+    font-size: 1.2rem;
+  }
+
+  .cart-drawer {
+    width: 100vw;
+  }
+
+  .cart-item {
+    padding: 0.75rem;
+    gap: 0.7rem;
+  }
+
+  .cart-item__thumb {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cart-item__info h4 {
+    font-size: 0.9rem;
+  }
+
   .footer-grid {
-    flex-direction:column;
-    text-align:center;
-    align-items:center;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .footer-logo img {
+    width: 120px;
   }
 }
 
-
-
-
-  .footer-links {
-    align-items:center;
-    gap:1.5rem;
+@media (max-width: 400px) {
+  .site-logo {
+    font-size: 18px;
   }
-  
-  .footer-col h4 {
-    margin-bottom:0.3rem;
- 
+
+  .product-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
   }
+
+  .btn-add-cart {
+    justify-content: center;
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .cart-actions {
+    grid-template-columns: 1fr;
+  }
+}
